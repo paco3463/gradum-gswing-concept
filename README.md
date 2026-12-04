@@ -1,0 +1,49 @@
+# Gradum Gswing: 3D swing teaser and sample homepage (concept)
+
+A concept by Open!Creative, December 2026, made for a website proposal to Gradum Gswing. **It is not the live site** (gradumgswing.com), and every page is marked `noindex, nofollow` so it never competes with it in Google.
+
+**See it:** https://paco3463.github.io/gradum-gswing-concept/ (best on a phone).
+
+## What happens on the page
+
+1. A maple bat with the Gradum Gswing label waits in one of Gradum's tunnels: the red wall with the badge, black netting, turf, home plate and the ceiling lights.
+2. Scroll, and the pitch arrives. The bat meets the ball, the ball squashes on the barrel and clay dust kicks up.
+3. The camera follows the ball down the tunnel until the Gradum stamp on the ball fills the screen.
+4. The ball settles into a sample homepage: the headline, the two buttons, the Teach · Train · Transfer method, a finder for all 35 locations with the clean addresses we propose (`/locations/fl/south-miami/`), the franchise invite and a footer that lists every location.
+
+Phones get their own tall cut of the 3D scene (720 x 1280); computers get the wide cut (1600 x 900).
+
+## How it stays light
+
+- It's a sequence of still frames drawn on a canvas as you scroll, not a video. 120 frames per cut, WebP.
+- Only the first frame loads with the page. The rest wait for the first scroll, tap or key (or 3 seconds), then stream in by priority: every 32nd frame, then every 16th, down to every frame, so the scroll works early and sharpens as it loads.
+- The headline, buttons and every location are plain HTML that Google and AI tools read without running any code.
+
+## The 3D scene
+
+Built in Blender 5.2 (Cycles) from Python scripts, with real materials:
+
+- **Bat:** turned from a profile, maple with lacquer and grain, black handle grip, red ring, and the Gradum Gswing label.
+- **Ball:** leather with pores, a raised seam groove, 108 double stitches of waxed red thread, and the Gradum stamp.
+- **The tunnel:** turf, the clay batter's box with chalk lines, home plate, diamond-mesh netting, the red vinyl wall with Gradum badges, black walls and downlights.
+- **Motion:** the swing accelerates into contact, then the ball leaves with backspin. Time slows near contact and returns to full speed after.
+
+The wood, leather and thread textures were made with OpenArt. The Blender scripts, the .blend files and the full-size frames are in the delivery folder, not in this repository.
+
+## Files
+
+| Path | What |
+|---|---|
+| `index.html` | The page: the scroll scene, the sample homepage and its styles and script, all in one file |
+| `assets/frames/wide/`, `assets/frames/tall/` | The 120 WebP frames of each cut |
+| `assets/teach.webp`, `train.webp`, `transfer.webp` | Gradum's own facility photos, from gradumgswing.com |
+| `assets/gradum-badge-*.png/.webp` | The Gradum Gswing badge, from gradumgswing.com |
+| `assets/share.jpg` | The image that shows when the link is shared |
+
+## Look at it on a Mac
+
+```bash
+python3 -m http.server 8840
+```
+
+Then open http://localhost:8840.
