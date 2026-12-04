@@ -18,6 +18,7 @@ Phones get their own tall cut of the 3D scene (720 x 1280); computers get the wi
 - It's a sequence of still frames drawn on a canvas as you scroll, not a video. 120 frames per cut, WebP.
 - Only the first frame loads with the page. The rest wait for the first scroll, tap or key (or 3 seconds), then stream in by priority: every 32nd frame, then every 16th, down to every frame, so the scroll works early and sharpens as it loads.
 - The headline, buttons and every location are plain HTML that Google and AI tools read without running any code.
+- On phones: about 100 KB loads with the page (the tall first frame, fonts and the badge), the whole scroll is about 2.5 MB, and phones in data-saver mode get every fourth frame. The canvas follows the visible screen, so it doesn't stretch when the iPhone address bar moves, and the text over the scene sits on a soft dark fade so it reads over the bright field.
 
 ## The 3D scene
 
