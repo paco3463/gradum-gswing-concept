@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Gradum Gswing · concept homepage by Open!Creative</title>
-<meta name="description" content="A concept homepage for Gradum Gswing by Open!Creative: a 3D swing you scroll through, a facility finder for every location, and a page built for search and AI answers. Not the live site.">
+<title>Gradum Gswing · concept homepage by Paco Villafañe</title>
+<meta name="description" content="A concept homepage for Gradum Gswing by Paco Villafañe: a 3D swing you scroll through, a facility finder for every location, and a page built for search and AI answers. Not the live site.">
 <meta name="theme-color" content="#0a0a0b">
 <meta property="og:title" content="Gradum Gswing · concept homepage">
-<meta property="og:description" content="Scroll the swing. A concept by Open!Creative.">
+<meta property="og:description" content="Scroll the swing. A concept by Paco Villafañe.">
 <meta property="og:image" content="assets/share.jpg">
 <link rel="icon" href="assets/gradum-badge-96.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,6 +45,14 @@ img{display:block;max-width:100%}
 .vig{position:absolute;inset:-2px;background:radial-gradient(ellipse 52% 52% at 50% 50%,transparent 52%,var(--ink) 97%);opacity:0}
 .ov{position:absolute;opacity:0;pointer-events:none;will-change:opacity,transform}
 .ov.live{pointer-events:auto}
+/* a soft dark pool behind each block of text, so it reads over the bright field; it fades with its text */
+.ov::before{content:"";position:absolute;inset:-16% -20%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(10,10,11,.68),rgba(10,10,11,.45) 55%,rgba(10,10,11,0))}
+.o-hero::before{inset:-22% -26%}
+/* a fade on the side the text sits: the bottom on phones, the left or right edge on computers */
+.scrim{position:absolute;inset:0;opacity:0;pointer-events:none}
+.scrim.b{background:linear-gradient(to top,var(--ink) 0%,rgba(10,10,11,.86) 32%,rgba(10,10,11,0) 70%)}
+.scrim.l{background:linear-gradient(to right,rgba(10,10,11,.84) 0%,rgba(10,10,11,.55) 36%,rgba(10,10,11,0) 66%)}
+.scrim.r{background:linear-gradient(to left,rgba(10,10,11,.84) 0%,rgba(10,10,11,.55) 36%,rgba(10,10,11,0) 66%)}
 .o-intro{left:var(--pad);bottom:clamp(40px,9vh,96px);max-width:min(900px,90vw)}
 .o-intro .disp{font-size:clamp(40px,8.4vw,124px);text-shadow:0 4px 40px rgba(0,0,0,.5)}
 .o-intro .disp b{color:var(--red2);font-weight:900}
@@ -124,7 +132,10 @@ footer{padding:clamp(56px,8vw,100px) var(--pad) 120px;border-top:1px solid var(-
 .ft-end{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:#8f8a8b;font-size:13px}
 .concept{position:fixed;left:14px;bottom:14px;z-index:30;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:100px;background:rgba(10,10,11,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);font:600 11.5px/1.2 var(--body);color:#e9e4e5}
 .concept b{display:inline-grid;place-items:center;height:20px;padding:0 7px;border-radius:20px;background:#fff;color:var(--ink);font:800 10px/1 var(--body);letter-spacing:.08em}
-@media (max-width:560px){.concept{left:50%;bottom:auto;top:70px;transform:translateX(-50%);padding:6px 12px 6px 7px;font-size:11px;white-space:nowrap}}
+@media (max-width:560px){.concept{left:50%;bottom:auto;top:70px;transform:translateX(-50%);padding:6px 12px 6px 7px;font-size:11px;white-space:nowrap;transition:opacity .3s}
+ .concept.away{opacity:0;pointer-events:none}}
+@media (pointer:coarse){.chip{min-height:44px;padding:0 17px}.ft-locs li a{display:inline-block;padding:5px 0}.nav .btn{min-height:44px}}
+a,button{-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion:reduce){.stage{height:100vh}.cue i{animation:none}}
 </style>
 </head>
@@ -141,10 +152,11 @@ footer{padding:clamp(56px,8vw,100px) var(--pad) 120px;border-top:1px solid var(-
 <section class="stage" id="stage" aria-label="The swing">
  <div class="stick">
   <div class="shot" id="shot">
-   <picture><source media="(max-aspect-ratio: 17/20)" srcset="assets/frames/tall/f001.webp"><img id="poster" alt="A maple bat with the Gradum Gswing label meets a baseball inside a Gradum Gswing hitting tunnel" src="assets/frames/wide/f001.webp" fetchpriority="high"></picture>
+   <picture><source media="(max-aspect-ratio: 17/20)" srcset="assets/frames/tall/f001.webp"><img id="poster" alt="A maple bat with the Gradum Gswing label meets a baseball over home plate on a baseball diamond under the lights at dusk" src="assets/frames/wide/f001.webp" fetchpriority="high"></picture>
    <canvas id="cv" aria-hidden="true"></canvas>
    <div class="vig" id="vig"></div>
   </div>
+  <div class="scrim b" id="scrim"></div>
   <div class="ov o-intro" data-in="-1" data-out=".1">
    <p class="disp">Teach. Train. <b>Transfer.</b></p>
    <p>Analytics-driven baseball hitting instruction at 30+ Gradum Gswing indoor facilities.</p>
@@ -374,21 +386,21 @@ footer{padding:clamp(56px,8vw,100px) var(--pad) 120px;border-top:1px solid var(-
 <div><h4>Utah</h4><ul><li><a href="https://www.gradumgswing.com/locations/batting-lessons-salt-lake-city-ut/">Salt Lake City (soon)</a></li></ul></div>
 <div><h4>Wisconsin</h4><ul><li><a href="https://www.gradumgswing.com/locations/batting-lessons-brookfield-wi/">Brookfield</a></li></ul></div>
  </div>
- <div class="ft-end"><span>Concept homepage prepared by Open!Creative for Gradum Gswing, December 2026. Not the live site.</span><a href="https://opencreative.info">opencreative.info</a></div>
+ <div class="ft-end"><span>Concept homepage prepared by Paco Villafañe for Gradum Gswing, December 2026. Not the live site.</span><a href="https://pacovillafane.com">pacovillafane.com</a></div>
 </footer>
-<a class="concept" href="https://opencreative.info"><b>CONCEPT</b>by Open!Creative · not the live site</a>
+<a class="concept" href="https://pacovillafane.com"><b>CONCEPT</b>by Paco Villafañe · not the live site</a>
 
 <script>
 (()=>{
 const N=120, stage=document.getElementById('stage'), cv=document.getElementById('cv'), ctx=cv.getContext('2d'),
  poster=document.getElementById('poster'), shot=document.getElementById('shot'), vig=document.getElementById('vig'),
- barf=document.getElementById('barf'), hdr=document.getElementById('hdr'), ovs=[...document.querySelectorAll('.ov')];
+ barf=document.getElementById('barf'), scrim=document.getElementById('scrim'), badge=document.querySelector('.concept'), hdr=document.getElementById('hdr'), ovs=[...document.querySelectorAll('.ov')];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // scroll position -> frame: the approach, the hit, a quicker chase, then the last frame holds while the page settles in
 const MAP=[[0,1],[.31,36],[.44,50],[.84,112],[.885,120],[1,120]];
 const frameAt=p=>{for(let i=1;i<MAP.length;i++){const[a,fa]=MAP[i-1],[b,fb]=MAP[i];if(p<=b)return Math.round(fa+(fb-fa)*(p-a)/(b-a))}return N};
 let kind='', imgs=[], want=1, shown=0, queued=false;
-const pick=()=>innerWidth/innerHeight<.85?'tall':'wide';
+const pick=()=>{const s=document.querySelector('.stick');return s.clientWidth/s.clientHeight<.85?'tall':'wide'};
 const src=(k,i)=>`assets/frames/${k}/f${String(i).padStart(3,'0')}.webp`;
 // only the first frame loads with the page; the rest wait for a scroll, tap or key, or 3 seconds
 let started=false;const starters=[];
@@ -403,11 +415,14 @@ function load(k){
  const order=[];const seen=new Set();
  for(const s of [1,32,16,8,4,2,1])for(let i=1;i<=N;i+=s)if(!seen.has(i)){seen.add(i);order.push(i)}
  if(reduce){order.length=0;order.push(N)}
+ else if(navigator.connection&&navigator.connection.saveData){const keep=order.filter(i=>i%4===1||i===N);order.length=0;order.push(...keep)}
  let next=0;const go=()=>{if(next>=order.length||kind!==k)return;const i=order[next++],im=new Image();im.decoding='async';
   im.onload=()=>{if(kind!==k)return;imgs[i]=im;if(Math.abs(i-want)<Math.abs(shown-want)||!shown)draw();go()};im.onerror=go;im.src=src(k,i)};
- whenReady(()=>{for(let c=0;c<6;c++)go()});
+ whenReady(()=>{for(let c=0,n=k==='tall'?4:6;c<n;c++)go()});
 }
-function size(){const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(innerWidth*d);cv.height=Math.round(innerHeight*d);shown=0;draw()}
+const stick=document.querySelector('.stick');let lastW=0,lastH=0;
+function size(){const d=Math.min(devicePixelRatio||1,2),W=Math.round(stick.clientWidth*d),H=Math.round(stick.clientHeight*d);
+ if(W===lastW&&H===lastH)return;lastW=W;lastH=H;cv.width=W;cv.height=H;shown=0;draw()}
 function draw(){
  let best=0;for(let d=0;d<=N;d++){if(imgs[want-d]){best=want-d;break}if(imgs[want+d]){best=want+d;break}}
  if(!best)return;const im=imgs[best],W=cv.width,H=cv.height,s=Math.max(W/im.width,H/im.height),w=im.width*s,h=im.height*s;
@@ -421,12 +436,16 @@ function tick(){
  barf.style.width=(p*100).toFixed(2)+'%';
  // the last stretch: the ball settles to one side and becomes the hero image
  const t=ease(clamp((p-.86)/.1)), tall=kind==='tall';
- shot.style.transform=tall?`translateY(${-15*t}%) scale(${1-.12*t})`:`translateX(${26*t}%) scale(${1-.14*t})`;
+ shot.style.transform=tall?`translateY(${-22*t}%) scale(${1-.28*t})`:`translateX(${26*t}%) scale(${1-.14*t})`;
  vig.style.opacity=t;
+ let sv=0,side='b';
  for(const o of ovs){const a=+o.dataset.in,b=+o.dataset.out,f=.035;
   const v=reduce?(o.classList.contains('o-hero')?1:0):clamp(Math.min((p-a)/f+1,(b-p)/f));
-  o.style.opacity=v.toFixed(3);o.classList.toggle('live',v>.5)}
- hdr.classList.toggle('solid',r.bottom<innerHeight*.5);
+  o.style.opacity=v.toFixed(3);o.classList.toggle('live',v>.5);
+  if(!o.classList.contains('o-hero')&&v>sv){sv=v;side=tall?'b':(o.classList.contains('o-hit')?'r':'l')}}
+ const sc='scrim '+(tall?'b':side);if(scrim.className!==sc)scrim.className=sc;
+ scrim.style.opacity=(tall?Math.max(t,.8*sv):.9*sv).toFixed(3);
+ hdr.classList.toggle('solid',r.bottom<innerHeight*.5); badge.classList.toggle('away',r.bottom<innerHeight*.9);
 }
 const req=()=>{if(!queued){queued=true;requestAnimationFrame(tick)}};
 addEventListener('scroll',req,{passive:true});
