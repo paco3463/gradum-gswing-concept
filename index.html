@@ -129,7 +129,7 @@ footer{padding:clamp(56px,8vw,100px) var(--pad) 120px;border-top:1px solid var(-
 </head>
 <body>
 <header class="hdr" id="hdr">
- <a class="brand" href="#top" aria-label="Gradum Gswing home"><img src="assets/gradum-badge-96.png" width="48" height="48" alt="Gradum Gswing logo"><span>GRADUM GSWING</span></a>
+ <a class="brand" href="#top" aria-label="Gradum Gswing home"><img src="assets/gradum-badge-96.webp" width="48" height="48" alt="Gradum Gswing logo"><span>GRADUM GSWING</span></a>
  <nav class="nav" aria-label="Main">
   <a href="#method">Method</a><a href="#evaluation">Evaluation</a><a href="#locations">Locations</a><a href="#franchise">Franchise</a>
   <a class="btn btn-red" href="#locations">Free evaluation</a>
@@ -140,7 +140,7 @@ footer{padding:clamp(56px,8vw,100px) var(--pad) 120px;border-top:1px solid var(-
 <section class="stage" id="stage" aria-label="The swing">
  <div class="stick">
   <div class="shot" id="shot">
-   <img id="poster" alt="A maple bat with the Gradum Gswing label meets a baseball inside a Gradum Gswing hitting tunnel" src="assets/frames/wide/f001.webp" fetchpriority="high">
+   <picture><source media="(max-aspect-ratio: 17/20)" srcset="assets/frames/tall/f001.webp"><img id="poster" alt="A maple bat with the Gradum Gswing label meets a baseball inside a Gradum Gswing hitting tunnel" src="assets/frames/wide/f001.webp" fetchpriority="high"></picture>
    <canvas id="cv" aria-hidden="true"></canvas>
    <div class="vig" id="vig"></div>
   </div>
@@ -397,6 +397,7 @@ const start=()=>{if(started)return;started=true;starters.splice(0).forEach(f=>f(
 setTimeout(start,3000);
 function load(k){
  kind=k; imgs=new Array(N+1); shown=0;
+ poster.parentNode.querySelectorAll('source').forEach(x=>x.remove());
  poster.src=src(k,reduce?N:1);
  const order=[];const seen=new Set();
  for(const s of [1,32,16,8,4,2,1])for(let i=1;i<=N;i+=s)if(!seen.has(i)){seen.add(i);order.push(i)}
