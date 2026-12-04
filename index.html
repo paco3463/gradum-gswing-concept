@@ -10,7 +10,7 @@
 <meta property="og:title" content="Gradum Gswing · concept homepage">
 <meta property="og:description" content="Scroll the swing. A concept by Paco Villafañe.">
 <meta property="og:image" content="assets/share.jpg">
-<link rel="icon" href="assets/gradum-badge-96.png">
+<link rel="icon" href="assets/gradum-badge-32.png" sizes="32x32">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/frames/wide/f001.webp" media="(min-aspect-ratio: 17/20)" fetchpriority="high">
@@ -115,7 +115,8 @@ section.sec{padding:clamp(72px,11vw,150px) var(--pad)}
 .loc[hidden]{display:none}
 .note{margin-top:22px;color:#8f8a8b;font-size:13px}
 .fr{position:relative;overflow:hidden;background:var(--red);color:#fff}
-.fr::after{content:"";position:absolute;right:-8vw;top:50%;width:46vw;max-width:620px;aspect-ratio:1;transform:translateY(-50%);background:url(assets/gradum-badge-192.webp) center/contain no-repeat;opacity:.12;filter:grayscale(1) brightness(3)}
+.fr::after{content:"";position:absolute;right:-8vw;top:50%;width:46vw;max-width:620px;aspect-ratio:1;transform:translateY(-50%);background:center/contain no-repeat;opacity:.12;filter:grayscale(1) brightness(3)}
+.fr.on::after{background-image:url(assets/gradum-badge-192.webp)}
 .fr .in{position:relative;z-index:1;max-width:760px}
 .fr h2{font:900 clamp(32px,5vw,72px)/1 var(--disp);text-transform:uppercase;margin:14px 0 18px}
 .fr .kick{color:#fff;opacity:.8}.fr p{font-size:clamp(16px,1.4vw,19px);max-width:560px}
@@ -408,6 +409,7 @@ const whenReady=f=>{if(started)f();else starters.push(f)};
 const start=()=>{if(started)return;started=true;starters.splice(0).forEach(f=>f())};
 ['scroll','wheel','touchstart','pointerdown','keydown'].forEach(e=>addEventListener(e,start,{once:true,passive:true}));
 setTimeout(start,3000);
+whenReady(()=>document.getElementById('franchise').classList.add('on'));
 function load(k){
  kind=k; imgs=new Array(N+1); shown=0;
  poster.parentNode.querySelectorAll('source').forEach(x=>x.remove());
